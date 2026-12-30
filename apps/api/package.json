@@ -1,0 +1,49 @@
+{
+  "name": "api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "nest start --watch",
+    "build": "nest build",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "nest build && node dist/db/migrate.js",
+    "start": "node dist/main.js",
+    "seed": "nest build && node dist/seed/seed.js",
+    "create-admin": "nest build && node dist/seed/create-admin.js",
+    "mail:test": "nest build && node dist/mail/check.js",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "node --test --test-concurrency=1 \"test/*.test.mjs\"",
+    "test": "nest build && node --test \"dist/**/*.test.js\""
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.7.6",
+    "@nestjs/core": "^12.7.6",
+    "@nestjs/platform-express": "^12.7.6",
+    "@nestjs/swagger": "^12.2.0",
+    "@nestjs/throttler": "^6.8.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "cookie-parser": "^1.4.7",
+    "drizzle-orm": "^0.45.4",
+    "helmet": "^9.0.0",
+    "nodemailer": "^11.4.1",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^12.1.0",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.0",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^22.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.6",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "~6.0.2"
+  }
+}
