@@ -1,0 +1,32 @@
+services:
+  # Локальна база замість Neon
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: bright, POSTGRES_PASSWORD: bright, POSTGRES_DB: bright_city }
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [db:/var/lib/postgresql/data]
+
+  api:
+    profiles: [app]
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    env_file: .env
+    environment: { WEB_INTERNAL_URL: http://web:3000, UPLOAD_DIR: /data/uploads }
+    volumes: [uploads:/data/uploads]
+    restart: unless-stopped
+
+  web:
+    profiles: [app]
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        API_URL: http://api:4000
+        SITE_URL: ${SITE_URL:-http://localhost:3000}
+        SITE_INDEXABLE: ${SITE_INDEXABLE:-false}
+    env_file: .env
+    environment: { API_URL: http://api:4000 }
+    ports: ["3000:3000"]
+    depends_on: [api]
+    restart: unless-stopped
+
+volumes: { db: {}, uploads: {} }
