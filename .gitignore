@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.next/
+.env
+.env.*
+!.env.example
+uploads/
+*.log
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.idea/
+
+# next dev створює їх сам
+AGENTS.md
+CLAUDE.md

@@ -1,0 +1,24 @@
+{
+  "name": "bright-city",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": { "node": ">=20.12" },
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c yellow,blue \"npm run dev -w api\" \"npm run dev -w web\"",
+    "db:generate": "npm run db:generate -w api",
+    "db:migrate": "npm run db:migrate -w api",
+    "seed": "npm run seed -w api --",
+    "seed:demo": "npm run seed -w api -- --demo",
+    "seed:remove-demo": "npm run seed -w api -- --remove-demo",
+    "create-admin": "npm run create-admin -w api --",
+    "mail:test": "npm run mail:test -w api --",
+    "build": "npm run build -w api && npm run build -w web",
+    "start": "concurrently -k -n api,web \"npm run start -w api\" \"npm run start -w web\"",
+    "typecheck": "npm run typecheck -w api && npm run typecheck -w web",
+    "test": "npm run test -w api",
+    "test:e2e": "npm run test:e2e -w api"
+  },
+  "devDependencies": { "concurrently": "^10.1.0" }
+}
